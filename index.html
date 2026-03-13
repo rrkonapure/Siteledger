@@ -464,10 +464,6 @@
     grid-template-columns: 1fr 1fr;
     gap: 20px;
   }
-  @media (max-width: 700px) {
-    .manage-grid { grid-template-columns: 1fr; }
-    .stats-grid { grid-template-columns: 1fr 1fr; }
-  }
   .list-item {
     display: flex;
     align-items: center;
@@ -588,57 +584,174 @@
   }
 
   /* ===== PWA / MOBILE ===== */
-  body { padding-bottom: env(safe-area-inset-bottom); -webkit-tap-highlight-color: transparent; overscroll-behavior-y: contain; }
-  .header { padding-top: env(safe-area-inset-top); height: calc(64px + env(safe-area-inset-top)); }
+  html { font-size: 16px; }
+  body {
+    padding-bottom: env(safe-area-inset-bottom);
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: contain;
+    overflow-x: hidden;
+    width: 100%;
+  }
+  .header {
+    padding-top: env(safe-area-inset-top);
+    height: calc(56px + env(safe-area-inset-top));
+    padding-left: 12px;
+    padding-right: 12px;
+  }
 
+  /* Install Banner */
   #install-banner {
     display: none;
     position: fixed;
-    bottom: 20px; left: 50%;
+    bottom: 80px; left: 50%;
     transform: translateX(-50%);
     background: var(--surface3);
     border: 1px solid var(--accent);
     border-radius: 12px;
-    padding: 14px 20px;
+    padding: 14px 16px;
     z-index: 500;
     box-shadow: 0 8px 32px rgba(0,0,0,0.5);
     align-items: center;
-    gap: 14px;
-    max-width: calc(100vw - 32px);
-    width: 380px;
+    gap: 12px;
+    max-width: calc(100vw - 24px);
+    width: 360px;
     animation: slideUp 0.3s ease;
   }
   #install-banner.show { display: flex; }
   @keyframes slideUp { from { transform: translateX(-50%) translateY(20px); opacity:0; } to { transform: translateX(-50%) translateY(0); opacity:1; } }
-  .install-icon { font-size: 28px; flex-shrink: 0; }
-  .install-text { flex: 1; }
+  .install-icon { font-size: 24px; flex-shrink: 0; }
+  .install-text { flex: 1; min-width: 0; }
   .install-text strong { display: block; font-size: 13px; color: var(--text); margin-bottom: 2px; }
-  .install-text span { font-size: 12px; color: var(--text3); }
-  .install-actions { display: flex; gap: 8px; flex-shrink: 0; }
+  .install-text span { font-size: 11px; color: var(--text3); }
+  .install-actions { display: flex; gap: 6px; flex-shrink: 0; }
 
+  /* Offline bar */
   #offline-bar { display: none; background: var(--accent2); color: #fff; text-align: center; font-size: 12px; font-weight: 600; padding: 6px; letter-spacing: 0.5px; }
   #offline-bar.show { display: block; }
 
+  /* Bottom nav always hidden on desktop */
+  .bottom-nav { display: none; }
+
+  /* ── MOBILE (≤ 600px) ── */
   @media (max-width: 600px) {
+    html { font-size: 14px; }
+
+    /* Header compact */
+    .header { padding: 0 10px; padding-top: env(safe-area-inset-top); height: calc(52px + env(safe-area-inset-top)); }
+    .logo-icon { width: 30px; height: 30px; font-size: 15px; }
+    .logo-text { font-size: 20px; letter-spacing: 1px; }
+    .header-actions { gap: 4px; }
+    .header-actions .btn-label { display: none; }
+    .header-actions .btn { padding: 7px 9px; font-size: 14px; min-width: 34px; justify-content: center; }
+
+    /* Hide top tabs — use bottom nav instead */
     .tabs { display: none; }
+
+    /* Bottom nav */
     .bottom-nav {
-      display: flex; position: fixed; bottom: 0; left: 0; right: 0;
-      background: var(--surface); border-top: 1px solid var(--border);
-      padding-bottom: env(safe-area-inset-bottom); z-index: 100;
+      display: flex;
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--surface);
+      border-top: 2px solid var(--accent);
+      padding-bottom: env(safe-area-inset-bottom);
+      z-index: 100;
     }
     .bottom-nav-item {
       flex: 1; display: flex; flex-direction: column; align-items: center;
-      padding: 10px 4px 8px; cursor: pointer; color: var(--text3);
-      font-size: 10px; font-weight: 600; letter-spacing: 0.5px; gap: 4px; transition: color 0.2s;
+      padding: 8px 4px 6px; cursor: pointer; color: var(--text3);
+      font-size: 9px; font-weight: 700; letter-spacing: 0.3px;
+      text-transform: uppercase; gap: 3px; transition: color 0.2s;
+      -webkit-tap-highlight-color: transparent;
     }
-    .bottom-nav-item .nav-icon { font-size: 20px; }
+    .bottom-nav-item .nav-icon { font-size: 18px; line-height: 1; }
     .bottom-nav-item.active { color: var(--accent); }
-    .main { padding: 16px; padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
-    .header-actions .btn-label { display: none; }
-    .stats-grid { grid-template-columns: 1fr 1fr; }
-    .manage-grid { grid-template-columns: 1fr; }
+
+    /* Main content padding */
+    .main {
+      padding: 12px;
+      padding-bottom: calc(72px + env(safe-area-inset-bottom));
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    /* Stats grid 2-col */
+    .stats-grid { grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .stat-card { padding: 14px 12px; }
+    .stat-value { font-size: 20px; }
+    .stat-label { font-size: 9px; letter-spacing: 1px; }
+    .stat-sub { font-size: 10px; }
+    .budget-row input { width: 90px; font-size: 12px; }
+    .budget-row .btn { font-size: 11px; padding: 4px 8px; }
+
+    /* Groups grid 1-col on mobile */
+    .groups-grid { grid-template-columns: 1fr; gap: 10px; margin-bottom: 16px; }
+
+    /* Section titles smaller */
+    .section-title { font-size: 17px; letter-spacing: 1px; margin-bottom: 10px; }
+
+    /* Forms: single column */
+    .form-grid { grid-template-columns: 1fr !important; gap: 10px; }
+    .form-group[style*="span 2"], .form-group[style*="grid-column"] { grid-column: span 1 !important; }
+    .form-group input, .form-group select, .form-group textarea { font-size: 16px; padding: 10px 10px; } /* 16px prevents iOS zoom */
+    .form-group label { font-size: 10px; }
+
+    /* Filters: stack vertically */
+    .filters-row { flex-direction: column; align-items: stretch; gap: 8px; }
+    .filters-row input, .filters-row select { width: 100% !important; font-size: 16px; padding: 10px 12px; }
+
+    /* Table: compact, scrollable */
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 6px; }
+    table { min-width: 480px; }
+    th { padding: 10px 10px; font-size: 10px; }
+    td { padding: 10px 10px; font-size: 12px; }
+    .td-amount { font-size: 12px; }
+
+    /* Modal full-screen on mobile */
+    .modal-overlay { padding: 0; align-items: flex-end; }
+    .modal {
+      border-radius: 16px 16px 0 0;
+      padding: 20px 16px;
+      max-height: 92vh;
+      max-width: 100%;
+    }
+    .modal-title { font-size: 20px; }
+
+    /* Manage page: stack */
+    .manage-grid { grid-template-columns: 1fr; gap: 14px; }
+    .card { padding: 14px 12px; }
+    .card-title { font-size: 15px; }
+
+    /* List items */
+    .list-item { padding: 10px 10px; }
+    .list-item-info { font-size: 12px; gap: 8px; }
+
+    /* Swatches bigger for touch */
+    .swatch { width: 30px; height: 30px; }
+
+    /* Buttons touch-friendly */
+    .btn { min-height: 40px; }
+    .btn-sm { min-height: 36px; padding: 8px 14px; }
+    .btn-icon { min-height: 36px; min-width: 36px; }
+
+    /* Toast positioning above bottom nav */
+    .toast-container { bottom: calc(72px + env(safe-area-inset-bottom) + 8px); right: 12px; left: 12px; }
+    .toast { min-width: unset; width: 100%; font-size: 12px; }
+
+    /* Section header wraps nicely */
+    .section-header { margin-bottom: 10px; }
+
+    /* Tag badges smaller */
+    .tag { font-size: 10px; padding: 2px 6px; }
   }
-  @media (min-width: 601px) { .bottom-nav { display: none; } }
+
+  /* ── SMALL TABLET (601–900px) ── */
+  @media (min-width: 601px) and (max-width: 900px) {
+    .main { padding: 16px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .groups-grid { grid-template-columns: repeat(2, 1fr); }
+    .manage-grid { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: repeat(2, 1fr); }
+  }
 </style>
 </head>
 <body>
